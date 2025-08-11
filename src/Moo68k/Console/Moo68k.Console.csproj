@@ -2,15 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>
-      <!-- .NET Core -->
-      <!-- netcoreapp1.0;netcoreapp1.1; -->
-      netcoreapp2.0;netcoreapp2.1;
-      <!-- .NET Framework -->
-      net45;net451;net452;
-      net46;net461;net462;
-      net47;net471;net472;
-    </TargetFrameworks>
+    <TargetFrameworks>net462;net47;net471;net472;net48;net481;net8.0</TargetFrameworks>
     <SignAssembly>False</SignAssembly>
     <AutoGenerateBindingRedirects>True</AutoGenerateBindingRedirects>
     <OutputType>Exe</OutputType>
@@ -35,13 +27,13 @@
     <PackageReleaseNotes></PackageReleaseNotes>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DefineConstants>TRACE</DefineConstants>
-  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis" Version="4.14.0" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MC68000\Moo68k.MC68000.csproj">

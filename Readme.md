@@ -1,4 +1,4 @@
-# Moo68k
+﻿# Moo68k
 ## A Motorola 68000 (m68k) simulator in C#.
 
 ![Interpreter](https://dd86k.github.io/imgs/moo0.png)

@@ -1,5 +1,32 @@
-﻿using System;
+﻿// <copyright file="InterpreterPrompt.cs" company="Moo68k Contributors">
+// MIT License
+//
+// Copyright (c) 2016-2017 guitarxhero
+// Copyright (c) 2018, 2025 Neil McNeight
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+// </copyright>
+
+using System;
+
 using Moo68k.Tools;
+
 using static System.Console;
 
 namespace Moo68k.Console
@@ -26,95 +53,112 @@ namespace Moo68k.Console
                     switch (n[0])
                     {
                         case 'p': // Print
-                        {
-                            var s = n.Split(
-                                new[] { ' ' },
-                                StringSplitOptions.RemoveEmptyEntries
-                            );
-
-                            switch (s.Length)
                             {
-                                case 1:
-                                    WriteLine("No idea what to print.");
-                                    break;
+                                var s = n.Split(
+                                    new[] { ' ' },
+                                    StringSplitOptions.RemoveEmptyEntries
+                                );
 
-                                case 2:
-                                    switch (s[1]) // Lazy..
-                                    {
-                                        case "d0":
-                                            WriteLine($"{m68k.D0:X8}");
-                                            break;
-                                        case "d1":
-                                            WriteLine($"{m68k.D1:X8}");
-                                            break;
-                                        case "d2":
-                                            WriteLine($"{m68k.D2:X8}");
-                                            break;
-                                        case "d3":
-                                            WriteLine($"{m68k.D3:X8}");
-                                            break;
-                                        case "d4":
-                                            WriteLine($"{m68k.D4:X8}");
-                                            break;
-                                        case "d5":
-                                            WriteLine($"{m68k.D5:X8}");
-                                            break;
-                                        case "d6":
-                                            WriteLine($"{m68k.D6:X8}");
-                                            break;
-                                        case "d7":
-                                            WriteLine($"{m68k.D7:X8}");
-                                            break;
-                                        case "a0":
-                                            WriteLine($"{m68k.A0:X8}");
-                                            break;
-                                        case "a1":
-                                            WriteLine($"{m68k.A1:X8}");
-                                            break;
-                                        case "a2":
-                                            WriteLine($"{m68k.A2:X8}");
-                                            break;
-                                        case "a3":
-                                            WriteLine($"{m68k.A3:X8}");
-                                            break;
-                                        case "a4":
-                                            WriteLine($"{m68k.A4:X8}");
-                                            break;
-                                        case "a5":
-                                            WriteLine($"{m68k.A5:X8}");
-                                            break;
-                                        case "a6":
-                                            WriteLine($"{m68k.A6:X8}");
-                                            break;
-                                        /*case "a7": // Already a TODO
-                                        WriteLine($"{m68k.A7:X8}");
-                                            break;*/
-                                        case "sr":
-                                            WriteLine($"{m68k.SR:X4}");
-                                            break;
-                                        case "ssp":
-                                            WriteLine($"{m68k.SSP:X6}");
-                                            break;
-                                        case "usp":
-                                            WriteLine($"{m68k.USP:X6}");
-                                            break;
-                                        case "pc":
-                                            WriteLine($"{m68k.PC:X6}");
-                                            break;
-                                        /* MSP, IRP already a TODO */
+                                switch (s.Length)
+                                {
+                                    case 1:
+                                        WriteLine("No idea what to print.");
+                                        break;
 
-                                        default:
-                                            WriteLine("Unknown p argument.");
-                                            break;
-                                    }
-                                    break;
+                                    case 2:
+                                        switch (s[1]) // Lazy..
+                                        {
+                                            case "d0":
+                                                WriteLine($"{m68k.D0:X8}");
+                                                break;
 
-                                default:
-                                    WriteLine("Unsupported number of p arguments.");
-                                    break;
+                                            case "d1":
+                                                WriteLine($"{m68k.D1:X8}");
+                                                break;
+
+                                            case "d2":
+                                                WriteLine($"{m68k.D2:X8}");
+                                                break;
+
+                                            case "d3":
+                                                WriteLine($"{m68k.D3:X8}");
+                                                break;
+
+                                            case "d4":
+                                                WriteLine($"{m68k.D4:X8}");
+                                                break;
+
+                                            case "d5":
+                                                WriteLine($"{m68k.D5:X8}");
+                                                break;
+
+                                            case "d6":
+                                                WriteLine($"{m68k.D6:X8}");
+                                                break;
+
+                                            case "d7":
+                                                WriteLine($"{m68k.D7:X8}");
+                                                break;
+
+                                            case "a0":
+                                                WriteLine($"{m68k.A0:X8}");
+                                                break;
+
+                                            case "a1":
+                                                WriteLine($"{m68k.A1:X8}");
+                                                break;
+
+                                            case "a2":
+                                                WriteLine($"{m68k.A2:X8}");
+                                                break;
+
+                                            case "a3":
+                                                WriteLine($"{m68k.A3:X8}");
+                                                break;
+
+                                            case "a4":
+                                                WriteLine($"{m68k.A4:X8}");
+                                                break;
+
+                                            case "a5":
+                                                WriteLine($"{m68k.A5:X8}");
+                                                break;
+
+                                            case "a6":
+                                                WriteLine($"{m68k.A6:X8}");
+                                                break;
+                                            /*case "a7": // Already a TODO
+                                            WriteLine($"{m68k.A7:X8}");
+                                                break;*/
+                                            case "sr":
+                                                WriteLine($"{m68k.SR:X4}");
+                                                break;
+
+                                            case "ssp":
+                                                WriteLine($"{m68k.SSP:X6}");
+                                                break;
+
+                                            case "usp":
+                                                WriteLine($"{m68k.USP:X6}");
+                                                break;
+
+                                            case "pc":
+                                                WriteLine($"{m68k.PC:X6}");
+                                                break;
+                                            /* MSP, IRP already a TODO */
+
+                                            default:
+                                                WriteLine("Unknown p argument.");
+                                                break;
+                                        }
+                                        break;
+
+                                    default:
+                                        WriteLine("Unsupported number of p arguments.");
+                                        break;
+                                }
                             }
-                        }
-                        break;
+                            break;
 
                         case 't': // Trace
                             WriteLine($" D0={m68k.D0:X8}  D1={m68k.D1:X8}  D2={m68k.D2:X8}  D3={m68k.D3:X8}");
@@ -145,49 +189,49 @@ namespace Moo68k.Console
                             break;
 
                         default:
-                        {
-                            var s = n.Split(
-                                new[] { ' ' },
-                                StringSplitOptions.RemoveEmptyEntries
-                            );
-
-                            switch (s.Length)
                             {
-                                // Case 0 is handled earlier.
+                                var s = n.Split(
+                                    new[] { ' ' },
+                                    StringSplitOptions.RemoveEmptyEntries
+                                );
 
-                                case 1:
-                                    try
-                                    {
-                                        m68k.Execute(s[0].HexStringToUInt());
-                                    }
-                                    catch
-                                    {
-                                        WriteLine("Couldn't parse operation code.");
-                                    }
-                                    break;
-
-                                case 2:
+                                switch (s.Length)
                                 {
-                                    try
-                                    {
-                                        m68k.Execute(
-                                            s[0].HexStringToUInt(),
-                                            s[1].HexStringToUInt()
-                                        );
-                                    }
-                                    catch
-                                    {
-                                        WriteLine("Couldn't parse operation code or operand.");
-                                    }
-                                }
-                                break;
+                                    // Case 0 is handled earlier.
 
-                                default:
-                                    WriteLine("Too many operands");
-                                    break;
+                                    case 1:
+                                        try
+                                        {
+                                            m68k.Execute(s[0].HexStringToUInt());
+                                        }
+                                        catch
+                                        {
+                                            WriteLine("Couldn't parse operation code.");
+                                        }
+                                        break;
+
+                                    case 2:
+                                        {
+                                            try
+                                            {
+                                                m68k.Execute(
+                                                    s[0].HexStringToUInt(),
+                                                    s[1].HexStringToUInt()
+                                                );
+                                            }
+                                            catch
+                                            {
+                                                WriteLine("Couldn't parse operation code or operand.");
+                                            }
+                                        }
+                                        break;
+
+                                    default:
+                                        WriteLine("Too many operands");
+                                        break;
+                                }
                             }
-                        }
-                        break;
+                            break;
                     }
                 }
             }
